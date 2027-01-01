@@ -16,6 +16,6 @@ Install the zip from a release under **Admin → Extensions**, and turn it on. T
 
 There is nothing to build and there are no packages to install. The tests run in a real Phurmur, so put a copy of its repository beside this one, run `npm ci` there, and start PostgreSQL as its README says. Then run `npm test` here. `PHURMUR_DIR` is for a copy somewhere else.
 
-A new version needs its number in `phurmur.json` and a tag such as `v1.0.1`, which makes the release. Never change a file in `migrations/` that has been released.
+To release a new version, change the number in `phurmur.json` on `main`. GitHub makes the release. Never change a file in `migrations/` that has been released.
 
 Licence: [MPL 2.0](LICENSE).
