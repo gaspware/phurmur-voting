@@ -1,0 +1,13 @@
+{
+  "id": "voting",
+  "name": "Voting",
+  "version": "1.0.0",
+  "description": "Members vote for the best answers, and for the suggestions they want most.",
+  "api": 1,
+  "capabilities": ["pages", "database", "jobs", "notifications"],
+  "settings": [
+    { "key": "answers", "label": "Vote on replies in these sections", "type": "sections", "help": "For questions. The reply with the most votes gets a link at the top of the topic." },
+    { "key": "suggestions", "label": "Vote on topics in these sections", "type": "sections", "help": "For ideas and wishes. They get a page sorted by votes, and moderators can say what will happen with each." }
+  ],
+  "styles": ["voting.css"]
+}
