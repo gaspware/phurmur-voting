@@ -1,0 +1,18 @@
+name: Release
+# Makes the zip when a tag such as v1.0.0 is pushed.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./phurmur.json').version")"
+      - run: npm run pack
+      - run: gh release create "$GITHUB_REF_NAME" *.zip --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

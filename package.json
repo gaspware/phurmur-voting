@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "license": "MPL-2.0",
+  "scripts": {
+    "test": "HERE=\"$PWD\" && cd \"${PHURMUR_DIR:-../phurmur}\" && node --import tsx --test \"$HERE\"/test/*.test.js",
+    "pack": "git archive --format=zip -o \"$(node -p \"const m = require('./phurmur.json'); 'phurmur-' + m.id + '-' + m.version + '.zip'\")\" HEAD phurmur.json index.js assets languages migrations package.json LICENSE"
+  }
+}
